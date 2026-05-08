@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Versus Tech Gamer | Oficial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background: #050505; color: white; overflow-x: hidden; }
+        
+        header { position: fixed; top: 0; width: 100%; padding: 18px 30px; display: flex; justify-content: space-between; align-items: center; backdrop-filter: blur(12px); background: rgba(0,0,0,.6); border-bottom: 1px solid rgba(255,255,255,.08); z-index: 999; }
+        .logo { font-size: 30px; font-weight: 800; color: #ae52ff; }
+
+        .hero { height: 50vh; display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center; padding: 20px; background: radial-gradient(circle at top, #822bff 0%, #050505 60%); }
+        .hero h1 { font-size: 50px; margin-bottom: 10px; }
+        .hero p { opacity: 0.8; font-size: 18px; }
+
+        .section-title { font-size: 36px; text-align: center; font-weight: 800; padding: 60px 20px 20px; }
+        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; padding: 40px; }
+        
+        .card { background: #111; padding: 30px; border-radius: 24px; border: 1px solid rgba(255,255,255,.08); transition: .3s; text-align: center; }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 0 30px rgba(174,82,255,.2); }
+        .card h3 { font-size: 22px; margin-bottom: 20px; }
+        
+        .btn-detalhes { width: 100%; padding: 14px; border: none; border-radius: 14px; background: #9e3cff; color: white; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .btn-detalhes:hover { background: #ae52ff; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; overflow-y: auto; padding: 20px; }
+        .modal-content { max-width: 900px; margin: 30px auto; background: #151515; border-radius: 30px; padding: 40px; position: relative; border: 1px solid #333; }
+        .close-modal { position: absolute; top: 20px; right: 25px; font-size: 35px; cursor: pointer; color: #ae52ff; }
+        
+        .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 20px; }
+        .render-img { width: 100%; border-radius: 20px; background: #000; padding: 20px; object-fit: contain; min-height: 300px; }
+        
+        .info-text h2 { color: #ae52ff; font-size: 30px; margin-bottom: 15px; }
+        .info-text ul { list-style: none; margin-bottom: 20px; }
+        .info-text li { margin-bottom: 8px; opacity: 0.8; font-size: 15px; }
+        
+        .financeiro-box { background: #1a1a1a; padding: 20px; border-radius: 15px; border-left: 4px solid #ae52ff; }
+        .financeiro-box p { margin-bottom: 5px; font-weight: 600; }
+        .destaque { color: #c589ff; font-size: 20px; }
+
+        .btn-confirmar { display: block; width: 100%; padding: 20px; margin-top: 30px; background: #25D366; color: white; text-align: center; text-decoration: none; border-radius: 15px; font-weight: 800; font-size: 18px; transition: 0.3s; }
+        .btn-confirmar:hover { background: #1eb956; transform: scale(1.02); }
+
+        footer { padding: 40px; text-align: center; opacity: 0.6; border-top: 1px solid #111; }
+
+        @media(max-width: 768px) {
+            .specs-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 32px; }
+            .modal-content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Versus Tech Gamer</div>
+    </header>
+
+    <section class="hero">
+        <h1>Versus Tech Gamer</h1>
+        <p>Catálogo Premium | Parcelamento no Boleto</p>
+    </section>
+
+    <h2 class="section-title">Dispositivos Disponíveis</h2>
+
+    <section class="products" id="grade-produtos"></section>
+
+    <div id="modalSpecs" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="fecharModal()">&times;</span>
+            <div class="specs-grid">
+                <div class="render-box">
+                    <img id="modalImg" src="" alt="Produto" class="render-img">
+                </div>
+                <div class="info-text">
+                    <h2 id="modalNome"></h2>
+                    <ul id="modalFicha"></ul>
+                    
+                    <div class="financeiro-box">
+                        <p>Entrada: <span id="modalEntrada" class="destaque"></span></p>
+                        <p>Plano Boleto: <span id="modalParcelas" class="destaque"></span></p>
+                    </div>
+
+                    <a href="#" id="linkWhats" class="btn-confirmar">Confirmar Pedido</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        @versustechgamer
+    </footer>
+
+    <script>
+        const produtos = [
+            { nome: "iPhone 14", entrada: "250", parcelas: "16x de R$ 210", specs: ["Tela Super Retina XDR 6.1", "Chip A15 Bionic", "Câmera Dupla 12MP"], img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-finish-select-202209-6-1inch-blue?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1661026582322" },
+            { nome: "iPhone 14 Pro", entrada: "375", parcelas: "16x de R$ 250", specs: ["Tela Always-On", "Dynamic Island", "Câmera Pro 48MP"], img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-pro-finish-select-202209-6-1inch-deeppurple?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1663703840514" },
+            { nome: "iPhone 14 Pro Max", entrada: "400", parcelas: "16x de R$ 280", specs: ["Tela 6.7 polegadas", "Dynamic Island", "Bateria de Longa Duração"], img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-pro-max-finish-select-202209-6-7inch-gold?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1663703840514" },
+            { nome: "iPhone 15", entrada: "250", parcelas: "16x de R$ 260", specs: ["Dynamic Island", "Câmera de 48MP", "USB-C"], img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-finish-select-202309-6-1inch-pink?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1692923777420" },
+            { nome: "iPhone 15 Plus", entrada: "300", parcelas: "16x de R$ 290", specs: ["Tela Grande 6.7", "Bateria para o dia todo", "USB-C"], img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-plus-finish-select-202309-6-7inch-blue?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1692923777420" },
+            { nome: "iPhone 15 Pro", entrada: "400", parcelas: "16x de R$ 380", specs: ["Acabamento em Titânio", "Chip A17 Pro", "Botão de Ação"], img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-1inch-blacktitanium?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1692845702708" },
+            { nome: "iPhone 15 Pro Max", entrada: "500", parcelas: "16x de R$ 420", specs: ["Titânio Aeroespacial", "Zoom Óptico 5x", "Melhor Performance Gamer"], img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-7inch-naturaltitanium?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1692845702708" },
+            { nome: "iPhone 16", entrada: "500", parcelas: "16x de R$ 320", specs: ["Chip A18", "Novo Controle de Câmera", "Cores Vibrantes"], img: "https://www.apple.com/newsroom/images/2024/09/apple-introduces-iphone-16-and-iphone-16-plus/article/Apple-iPhone-16-lineup-hero-240909_inline.jpg.large.jpg" },
+            { nome: "iPhone 16 Pro", entrada: "800", parcelas: "16x de R$ 470", specs: ["Chip A18 Pro", "Vídeo em 4K 120 fps", "Bordas Ultrafinas"], img: "https://www.apple.com/newsroom/images/2024/09/apple-introduces-iphone-16-pro-and-iphone-16-pro-max/article/Apple-iPhone-16-Pro-lineup-hero-240909_inline.jpg.large.jpg" },
+            { nome: "iPhone 16 Pro Max", entrada: "1000", parcelas: "16x de R$ 550", specs: ["Tela 6.9 polegadas", "A maior autonomia já vista", "Novo Controle de Câmera"], img: "https://www.apple.com/newsroom/images/2024/09/apple-introduces-iphone-16-pro-and-iphone-16-pro-max/article/Apple-iPhone-16-Pro-lineup-hero-240909_inline.jpg.large.jpg" },
+            { nome: "iPhone 17", entrada: "500", parcelas: "16x de R$ 465", specs: ["Próxima Geração", "Tecnologia de Ponta", "Design Refinado"], img: "https://img.freepik.com/premium-photo/smartphones-with-abstract-screens-black-background_250469-11910.jpg" },
+            { nome: "iPhone 17 Air", entrada: "700", parcelas: "16x de R$ 610", specs: ["Ultra Fino", "Leveza Extrema", "Alta Performance"], img: "https://img.freepik.com/premium-photo/smartphones-with-abstract-screens-black-background_250469-11910.jpg" },
+            { nome: "iPhone 17 Pro", entrada: "1000", parcelas: "16x de R$ 665", specs: ["Chip M-Series Adaptado", "Câmeras Revolucionárias", "Acabamento Premium"], img: "https://img.freepik.com/premium-photo/smartphones-with-abstract-screens-black-background_250469-11910.jpg" },
+            { nome: "iPhone 17 Pro Max", entrada: "1350", parcelas: "16x de R$ 715", specs: ["O ápice da tecnologia", "Tela de Cinema", "Máxima Inteligência Artificial"], img: "https://img.freepik.com/premium-photo/smartphones-with-abstract-screens-black-background_250469-11910.jpg" },
+            { nome: "PlayStation 5 Slim 1TB", entrada: "300", parcelas: "12x de R$ 353,33", specs: ["Resolução 4K Nativa", "SSD 1TB Ultra Rápido", "Controle DualSense"], img: "https://gmedia.playstation.com/is/image/SIEPDC/ps5-product-thumbnail-01-en-14sep21?$facebook$" },
+            { nome: "Xbox Series X", entrada: "300", parcelas: "12x de R$ 353,33", specs: ["12 Teraflops", "4K a 120 FPS", "Quick Resume"], img: "https://assets.xboxservices.com/assets/fb/d2/fbd2a5c1-bc47-4f04-88e1-946156d5ad95.png?n=XSX_Page-Hero-0_768x792.png" }
+        ];
+
+        const container = document.getElementById('grade-produtos');
+
+        produtos.forEach((p, index) => {
+            container.innerHTML += `
+                <div class="card">
+                    <h3>${p.nome}</h3>
+                    <button class="btn-detalhes" onclick="abrirModal(${index})">Ver Especificações</button>
+                </div>
+            `;
+        });
+
+        function abrirModal(i) {
+            const p = produtos[i];
+            document.getElementById('modalNome').innerText = p.nome;
+            document.getElementById('modalImg').src = p.img;
+            
+            const ficha = document.getElementById('modalFicha');
+            ficha.innerHTML = p.specs.map(s => `<li>• ${s}</li>`).join('');
+            
+            document.getElementById('modalEntrada').innerText = `R$ ${p.entrada}`;
+            document.getElementById('modalParcelas').innerText = p.parcelas;
+
+            const numero = '5511944496794';
+            const msg = `Confirmo o interesse no ${p.nome} em ${p.parcelas}, com entrada de R$ ${p.entrada}.`;
+            document.getElementById('linkWhats').href = `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
+
+            document.getElementById('modalSpecs').style.display = 'block';
+        }
+
+        function fecharModal() {
+            document.getElementById('modalSpecs').style.display = 'none';
+        }
+
+        window.onclick = function(e) {
+            if (e.target == document.getElementById('modalSpecs')) fecharModal();
+        }
+    </script>
+</body>
+</html>
