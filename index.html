@@ -1,155 +1,107 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Versus Tech Gamer | Oficial</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
-        body { font-family: 'Poppins', sans-serif; background: #050505; color: white; overflow-x: hidden; }
-        
-        header { position: fixed; top: 0; width: 100%; padding: 18px 30px; display: flex; justify-content: space-between; align-items: center; backdrop-filter: blur(12px); background: rgba(0,0,0,.6); border-bottom: 1px solid rgba(255,255,255,.08); z-index: 999; }
-        .logo { font-size: 30px; font-weight: 800; color: #ae52ff; }
-
-        .hero { height: 50vh; display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center; padding: 20px; background: radial-gradient(circle at top, #822bff 0%, #050505 60%); }
-        .hero h1 { font-size: 50px; margin-bottom: 10px; }
-        .hero p { opacity: 0.8; font-size: 18px; }
-
-        .section-title { font-size: 36px; text-align: center; font-weight: 800; padding: 60px 20px 20px; }
-        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; padding: 40px; }
-        
-        .card { background: #111; padding: 30px; border-radius: 24px; border: 1px solid rgba(255,255,255,.08); transition: .3s; text-align: center; }
-        .card:hover { transform: translateY(-8px); box-shadow: 0 0 30px rgba(174,82,255,.2); }
-        .card h3 { font-size: 22px; margin-bottom: 20px; }
-        
-        .btn-detalhes { width: 100%; padding: 14px; border: none; border-radius: 14px; background: #9e3cff; color: white; font-weight: 700; cursor: pointer; transition: 0.3s; }
-        .btn-detalhes:hover { background: #ae52ff; }
-
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; overflow-y: auto; padding: 20px; }
-        .modal-content { max-width: 900px; margin: 30px auto; background: #151515; border-radius: 30px; padding: 40px; position: relative; border: 1px solid #333; }
-        .close-modal { position: absolute; top: 20px; right: 25px; font-size: 35px; cursor: pointer; color: #ae52ff; }
-        
-        .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 20px; }
-        .render-img { width: 100%; border-radius: 20px; background: #000; padding: 20px; object-fit: contain; min-height: 300px; }
-        
-        .info-text h2 { color: #ae52ff; font-size: 30px; margin-bottom: 15px; }
-        .info-text ul { list-style: none; margin-bottom: 20px; }
-        .info-text li { margin-bottom: 8px; opacity: 0.8; font-size: 15px; }
-        
-        .financeiro-box { background: #1a1a1a; padding: 20px; border-radius: 15px; border-left: 4px solid #ae52ff; }
-        .financeiro-box p { margin-bottom: 5px; font-weight: 600; }
-        .destaque { color: #c589ff; font-size: 20px; }
-
-        .btn-confirmar { display: block; width: 100%; padding: 20px; margin-top: 30px; background: #25D366; color: white; text-align: center; text-decoration: none; border-radius: 15px; font-weight: 800; font-size: 18px; transition: 0.3s; }
-        .btn-confirmar:hover { background: #1eb956; transform: scale(1.02); }
-
-        footer { padding: 40px; text-align: center; opacity: 0.6; border-top: 1px solid #111; }
-
-        @media(max-width: 768px) {
-            .specs-grid { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 32px; }
-            .modal-content { padding: 20px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090912">
+<title>Diamond Connect | Tecnologia e Smartphones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090912;--panel:#11111e;--panel2:#171729;--blue:#3b82f6;--blue2:#1d4ed8;--text:#f7f5fc;--muted:#aaa6ba;--line:rgba(255,255,255,.09);--green:#25d366}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:radial-gradient(ellipse at 50% -15%,rgba(37,99,235,.22),transparent 38%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{height:76px;position:sticky;top:0;z-index:20;background:rgba(9,9,18,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{font:800 21px Outfit,sans-serif;letter-spacing:-.7px;display:flex;align-items:center;gap:10px}.gem{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#93c5fd,#1d4ed8);display:grid;place-items:center;color:#06152e;font-size:19px;box-shadow:0 0 25px #2563eb55}.navlinks{display:flex;gap:25px;color:#d0cbdc;font-size:13px;font-weight:600}.navlinks a:hover{color:#60a5fa}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);font-weight:700;font-size:14px;box-shadow:0 8px 28px #1d4ed835;transition:.2s}.nav-cta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn.secondary{background:#ffffff0c;border:1px solid var(--line);box-shadow:none}.hero{padding:86px 0 76px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #3b82f655;background:#3b82f614;color:#93c5fd;padding:7px 13px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1.2px}.hero h1{font:800 clamp(39px,7vw,68px)/1.08 Outfit,sans-serif;letter-spacing:-2.6px;max-width:850px;margin:22px auto 18px}.hero h1 span{background:linear-gradient(90deg,#fff,#60a5fa 65%,#93c5fd);background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;max-width:690px;margin:0 auto 27px}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.trust{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;color:#d2cedc;font-size:13px;margin-top:30px}.trust span{display:flex;align-items:center;gap:7px}.trust b{color:#60a5fa}
+section{padding:66px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 34px}.kicker{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:#60a5fa;font-weight:800}.section-head h2{font:700 clamp(28px,4vw,40px)/1.15 Outfit,sans-serif;letter-spacing:-1px;margin:9px 0 10px}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature,.info-card,.product,.review,.security-card{background:linear-gradient(145deg,#171729,#10101b);border:1px solid var(--line);border-radius:18px;padding:23px}.feature .ico,.info-card .ico{font-size:25px}.feature h3,.info-card h3{font:700 18px Outfit;margin:10px 0 6px}.feature p,.info-card p{color:var(--muted);font-size:14px;margin:0}.price-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:#11111e}.price-table{width:100%;border-collapse:collapse;min-width:540px}.price-table th,.price-table td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);font-size:14px}.price-table th{color:#93c5fd;background:#ffffff08;font-size:12px;text-transform:uppercase;letter-spacing:.8px}.price-table tr:last-child td{border:0}.price-table td:not(:first-child){font-weight:700;font-variant-numeric:tabular-nums}.price-note{text-align:center;color:var(--muted);font-size:12px;margin-top:13px}
+.catalog{grid-template-columns:repeat(4,1fr)}.product{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:.22s}.product:hover{transform:translateY(-4px);border-color:#3b82f666}.product-top{height:128px;background:radial-gradient(circle at 50% 80%,#1d4ed844,transparent 65%),linear-gradient(135deg,#10264a,#11111e);display:grid;place-items:center;font-size:48px}.product-body{padding:17px;display:flex;flex-direction:column;flex:1}.tag{font-size:10px;color:#bfdbfe;text-transform:uppercase;font-weight:800;letter-spacing:1px}.product h3{font:700 16px Outfit;margin:5px 0 10px}.product .values{color:var(--muted);font-size:13px;margin-bottom:14px}.product .values strong{color:#fff}.product .btn{width:100%;margin-top:auto;padding:10px;font-size:12px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.about-art{min-height:300px;border-radius:24px;border:1px solid #3b82f644;background:radial-gradient(circle at 50% 40%,#2563eb55,transparent 55%),linear-gradient(145deg,#10264a,#10101a);display:grid;place-items:center;font-size:90px}.about h2{font:700 36px/1.1 Outfit;margin:10px 0}.about p{color:var(--muted)}.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}.stat{background:#ffffff08;border:1px solid var(--line);padding:12px 15px;border-radius:12px}.stat strong{display:block;font:700 21px Outfit;color:#93c5fd}.stat small{color:var(--muted);font-size:11px}
+.reviews{grid-template-columns:repeat(3,1fr)}.review{padding:20px}.stars{color:#fbbf24;letter-spacing:2px}.review p{font-size:14px;color:#e1ddea;min-height:48px}.review strong{font-size:13px}.security{grid-template-columns:repeat(3,1fr)}.security-card{display:flex;gap:13px;align-items:flex-start}.security-card .ico{font-size:24px}.security-card strong{font:700 16px Outfit}.security-card p{font-size:13px;color:var(--muted);margin:4px 0 0}
+.final-cta{padding:55px 25px;border:1px solid #3b82f655;border-radius:24px;text-align:center;background:radial-gradient(ellipse at 50% 120%,#1d4ed844,transparent 65%),#141222}.final-cta h2{font:700 34px Outfit;margin:0 0 9px}.final-cta p{color:var(--muted);margin:0 0 22px}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot strong{color:#eee}
+.float{position:fixed;right:20px;bottom:20px;z-index:30;width:56px;height:56px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:27px;box-shadow:0 8px 25px #0008}
+@media(max-width:900px){.catalog{grid-template-columns:repeat(3,1fr)}.navlinks{gap:13px}.grid.reviews{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.wrap{width:min(100% - 28px,1160px)}header{height:66px}.brand{font-size:18px}.navlinks{display:none}.nav-cta{padding:10px 12px;font-size:12px}.hero{padding:65px 0 55px}.hero h1{letter-spacing:-1.5px}.hero p{font-size:15px}.trust{gap:12px;font-size:11px}section{padding:52px 0}.grid,.catalog,.reviews,.security{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr;gap:22px}.about-art{min-height:210px}.about h2{font-size:30px}.feature,.info-card{padding:17px}.product-top{height:105px}.product-body{padding:13px}.product h3{font-size:14px}.product .values{font-size:12px}.final-cta h2{font-size:28px}}
+@media(max-width:390px){.catalog,.grid,.reviews,.security{grid-template-columns:1fr}.product-top{height:120px}}
+</style>
 </head>
 <body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="gem">◆</span> DIAMOND CONNECT</a>
+<nav class="navlinks"><a href="#diferenciais">Diferenciais</a><a href="#tabela">Tabela</a><a href="#catalogo">Catálogo</a><a href="#sobre">Sobre</a></nav>
+<a class="nav-cta wa-link" href="#" target="_blank" rel="noopener">WhatsApp ↗</a>
+</div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div class="eyebrow">💎 DIAMOND CONNECT • OFICIAL</div>
+<h1>Seu próximo dispositivo <span>está aqui.</span></h1>
+<p>Smartphones, consoles e tecnologia com condições facilitadas, atendimento especializado e envio seguro para todo o Brasil.</p>
+<div class="actions"><a class="btn" href="#catalogo">Ver catálogo ↓</a><a class="btn secondary wa-link" href="#" target="_blank" rel="noopener">Falar no WhatsApp ↗</a></div>
+<div class="trust"><span><b>✓</b> Produtos originais</span><span><b>✓</b> Garantia</span><span><b>✓</b> Envio seguro</span><span>💳 Parcelamento facilitado</span></div>
+</div></div>
 
-    <header>
-        <div class="logo">Versus Tech Gamer</div>
-    </header>
+<section id="diferenciais"><div class="wrap"><div class="section-head"><div class="kicker">Por que escolher a gente</div><h2>Diferenciais da nossa loja</h2><p>Tudo pensado para tornar sua experiência simples, segura e transparente.</p></div>
+<div class="grid">
+<article class="feature"><div class="ico">💳</div><h3>Parcelamento facilitado</h3><p>Consulte nossas condições de entrada e parcelamento diretamente com nossa equipe.</p></article>
+<article class="feature"><div class="ico">🛡️</div><h3>Garantia Real</h3><p>Mais tranquilidade para você adquirir seu dispositivo com segurança.</p></article>
+<article class="feature"><div class="ico">📦</div><h3>Envio Seguro</h3><p>Seus pedidos são enviados com rastreamento para acompanhamento da entrega.</p></article>
+</div></div></section>
 
-    <section class="hero">
-        <h1>Versus Tech Gamer</h1>
-        <p>Catálogo Premium | Parcelamento no Boleto</p>
-    </section>
+<section id="tabela"><div class="wrap"><div class="section-head"><div class="kicker">Preços</div><h2>Tabela de Preços Oficial</h2><p>Confira nossas condições de pagamento.</p></div>
+<div class="price-wrap"><table class="price-table"><thead><tr><th>Dispositivo</th><th>Entrada</th><th>Parcelas (16x)</th></tr></thead><tbody>
+<tr><td>iPhone 14 256GB</td><td>R$ 250</td><td>R$ 210</td></tr><tr><td>iPhone 14 Pro 256GB</td><td>R$ 375</td><td>R$ 250</td></tr><tr><td>iPhone 14 Pro Max 256GB</td><td>R$ 400</td><td>R$ 280</td></tr><tr><td>iPhone 15 256GB</td><td>R$ 250</td><td>R$ 260</td></tr><tr><td>iPhone 15 Plus 256GB</td><td>R$ 300</td><td>R$ 290</td></tr><tr><td>iPhone 15 Pro 256GB</td><td>R$ 400</td><td>R$ 380</td></tr><tr><td>iPhone 15 Pro Max 256GB</td><td>R$ 500</td><td>R$ 420</td></tr><tr><td>iPhone 16 256GB</td><td>R$ 500</td><td>R$ 320</td></tr><tr><td>iPhone 16 Pro 256GB</td><td>R$ 800</td><td>R$ 470</td></tr><tr><td>iPhone 16 Pro Max 256GB</td><td>R$ 1.000</td><td>R$ 550</td></tr><tr><td>iPhone 17 Normal 256GB</td><td>R$ 500</td><td>R$ 465</td></tr><tr><td>iPhone 17 Air 256GB</td><td>R$ 700</td><td>R$ 610</td></tr><tr><td>iPhone 17 Pro 256GB</td><td>R$ 1.000</td><td>R$ 665</td></tr><tr><td>iPhone 17 Pro Max 256GB</td><td>R$ 1.350</td><td>R$ 715</td></tr><tr><td>Xbox Series X 1TB</td><td>R$ 300</td><td>R$ 265</td></tr><tr><td>PS5 Slim 1TB</td><td>R$ 300</td><td>R$ 265</td></tr>
+</tbody></table></div><p class="price-note">* Consulte disponibilidade, cores e condições atualizadas diretamente com nossa equipe.</p>
+<div class="grid" style="margin-top:20px"><article class="info-card"><div class="ico">🚚</div><h3>Prazo de entrega</h3><p>Receba seu dispositivo em sua residência entre 3 a 4 dias úteis após a postagem.</p></article><article class="info-card"><div class="ico">📍</div><h3>Rastreio seguro</h3><p>O código de rastreamento é enviado para seu WhatsApp assim que o pedido for postado.</p></article><article class="info-card"><div class="ico">🛡️</div><h3>Envio com seguro</h3><p>Todas as encomendas via SEDEX possuem seguro contra extravios.</p></article></div>
+</div></section>
 
-    <h2 class="section-title">Dispositivos Disponíveis</h2>
+<section id="catalogo"><div class="wrap"><div class="section-head"><div class="kicker">Produtos</div><h2>Catálogo de Dispositivos</h2><p>Escolha seu dispositivo e fale diretamente com nosso atendimento.</p></div>
+<div class="grid catalog" id="products"></div></div></section>
 
-    <section class="products" id="grade-produtos"></section>
+<section id="sobre"><div class="wrap about"><div class="about-art">💎</div><div><div class="kicker">Quem somos</div><h2>Sobre a Diamond Connect</h2><h3 style="font:600 18px Outfit">Tecnologia que combina confiança e praticidade.</h3><p>A Diamond Connect trabalha com smartphones, consoles e produtos de tecnologia, oferecendo condições facilitadas e atendimento direto pelo WhatsApp.</p><p>Nosso objetivo é tornar sua compra mais simples, transparente e segura.</p><div class="stats"><div class="stat"><strong>100%</strong><small>Atendimento online</small></div><div class="stat"><strong>16x</strong><small>Parcelamento</small></div><div class="stat"><strong>3–4</strong><small>Dias úteis após postagem</small></div><div class="stat"><strong>Brasil</strong><small>Envios nacionais</small></div></div></div></div></section>
 
-    <div id="modalSpecs" class="modal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="fecharModal()">&times;</span>
-            <div class="specs-grid">
-                <div class="render-box">
-                    <img id="modalImg" src="" alt="Produto" class="render-img">
-                </div>
-                <div class="info-text">
-                    <h2 id="modalNome"></h2>
-                    <ul id="modalFicha"></ul>
-                    
-                    <div class="financeiro-box">
-                        <p>Entrada: <span id="modalEntrada" class="destaque"></span></p>
-                        <p>Plano Boleto: <span id="modalParcelas" class="destaque"></span></p>
-                    </div>
+<section><div class="wrap"><div class="section-head"><div class="kicker">Experiências</div><h2>Feedback dos nossos clientes</h2></div><div class="grid reviews">
+<article class="review"><div class="stars">★★★★★</div><p>"Meu iPhone chegou em 3 dias certinho em casa. Top demais!"</p><strong>Felipe Albuquerque</strong></article>
+<article class="review"><div class="stars">★★★★★</div><p>"A Diamond Connect é muito confiável, o suporte é excelente."</p><strong>Juliana Costa</strong></article>
+<article class="review"><div class="stars">★★★★★</div><p>"Chegou lacrado e com garantia. Recomendo a todos."</p><strong>Bruno Mendes</strong></article>
+<article class="review"><div class="stars">★★★★★</div><p>"Melhor preço do mercado gamer."</p><strong>Ricardo G.</strong></article>
+<article class="review"><div class="stars">★★★★★</div><p>"Tirei todas as dúvidas no WhatsApp."</p><strong>Mariana S.</strong></article>
+<article class="review"><div class="stars">★★★★★</div><p>"Aparelho lacrado e original."</p><strong>Leonardo F.</strong></article>
+<article class="review"><div class="stars">★★★★★</div><p>"Comprei o PS5 e chegou perfeito."</p><strong>Beatriz L.</strong></article>
+<article class="review"><div class="stars">★★★★★</div><p>"Loja de confiança mesmo."</p><strong>Tiago M.</strong></article>
+<article class="review"><div class="stars">★★★★★</div><p>"Envio segurado me deu tranquilidade."</p><strong>Fernanda O.</strong></article>
+</div></div></section>
 
-                    <a href="#" id="linkWhats" class="btn-confirmar">Confirmar Pedido</a>
-                </div>
-            </div>
-        </div>
-    </div>
+<section><div class="wrap"><div class="section-head"><div class="kicker">Segurança</div><h2>Compre com tranquilidade</h2></div><div class="grid security">
+<article class="security-card"><div class="ico">🔒</div><div><strong>Compra segura</strong><p>Atendimento direto e transparente.</p></div></article>
+<article class="security-card"><div class="ico">📦</div><div><strong>Envio rastreado</strong><p>Acompanhe seu pedido durante a entrega.</p></div></article>
+<article class="security-card"><div class="ico">💬</div><div><strong>Suporte WhatsApp</strong><p>Fale com nossa equipe durante sua compra.</p></div></article>
+</div></div></section>
 
-    <footer>
-        @versustechgamer
-    </footer>
-
-    <script>
-        const produtos = [
-            { nome: "iPhone 14", entrada: "250", parcelas: "16x de R$ 210", specs: ["Tela Super Retina XDR 6.1", "Chip A15 Bionic", "Câmera Dupla 12MP"], img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-finish-select-202209-6-1inch-blue?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1661026582322" },
-            { nome: "iPhone 14 Pro", entrada: "375", parcelas: "16x de R$ 250", specs: ["Tela Always-On", "Dynamic Island", "Câmera Pro 48MP"], img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-pro-finish-select-202209-6-1inch-deeppurple?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1663703840514" },
-            { nome: "iPhone 14 Pro Max", entrada: "400", parcelas: "16x de R$ 280", specs: ["Tela 6.7 polegadas", "Dynamic Island", "Bateria de Longa Duração"], img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-pro-max-finish-select-202209-6-7inch-gold?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1663703840514" },
-            { nome: "iPhone 15", entrada: "250", parcelas: "16x de R$ 260", specs: ["Dynamic Island", "Câmera de 48MP", "USB-C"], img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-finish-select-202309-6-1inch-pink?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1692923777420" },
-            { nome: "iPhone 15 Plus", entrada: "300", parcelas: "16x de R$ 290", specs: ["Tela Grande 6.7", "Bateria para o dia todo", "USB-C"], img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-plus-finish-select-202309-6-7inch-blue?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1692923777420" },
-            { nome: "iPhone 15 Pro", entrada: "400", parcelas: "16x de R$ 380", specs: ["Acabamento em Titânio", "Chip A17 Pro", "Botão de Ação"], img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-1inch-blacktitanium?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1692845702708" },
-            { nome: "iPhone 15 Pro Max", entrada: "500", parcelas: "16x de R$ 420", specs: ["Titânio Aeroespacial", "Zoom Óptico 5x", "Melhor Performance Gamer"], img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-7inch-naturaltitanium?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1692845702708" },
-            { nome: "iPhone 16", entrada: "500", parcelas: "16x de R$ 320", specs: ["Chip A18", "Novo Controle de Câmera", "Cores Vibrantes"], img: "https://www.apple.com/newsroom/images/2024/09/apple-introduces-iphone-16-and-iphone-16-plus/article/Apple-iPhone-16-lineup-hero-240909_inline.jpg.large.jpg" },
-            { nome: "iPhone 16 Pro", entrada: "800", parcelas: "16x de R$ 470", specs: ["Chip A18 Pro", "Vídeo em 4K 120 fps", "Bordas Ultrafinas"], img: "https://www.apple.com/newsroom/images/2024/09/apple-introduces-iphone-16-pro-and-iphone-16-pro-max/article/Apple-iPhone-16-Pro-lineup-hero-240909_inline.jpg.large.jpg" },
-            { nome: "iPhone 16 Pro Max", entrada: "1000", parcelas: "16x de R$ 550", specs: ["Tela 6.9 polegadas", "A maior autonomia já vista", "Novo Controle de Câmera"], img: "https://www.apple.com/newsroom/images/2024/09/apple-introduces-iphone-16-pro-and-iphone-16-pro-max/article/Apple-iPhone-16-Pro-lineup-hero-240909_inline.jpg.large.jpg" },
-            { nome: "iPhone 17", entrada: "500", parcelas: "16x de R$ 465", specs: ["Próxima Geração", "Tecnologia de Ponta", "Design Refinado"], img: "https://img.freepik.com/premium-photo/smartphones-with-abstract-screens-black-background_250469-11910.jpg" },
-            { nome: "iPhone 17 Air", entrada: "700", parcelas: "16x de R$ 610", specs: ["Ultra Fino", "Leveza Extrema", "Alta Performance"], img: "https://img.freepik.com/premium-photo/smartphones-with-abstract-screens-black-background_250469-11910.jpg" },
-            { nome: "iPhone 17 Pro", entrada: "1000", parcelas: "16x de R$ 665", specs: ["Chip M-Series Adaptado", "Câmeras Revolucionárias", "Acabamento Premium"], img: "https://img.freepik.com/premium-photo/smartphones-with-abstract-screens-black-background_250469-11910.jpg" },
-            { nome: "iPhone 17 Pro Max", entrada: "1350", parcelas: "16x de R$ 715", specs: ["O ápice da tecnologia", "Tela de Cinema", "Máxima Inteligência Artificial"], img: "https://img.freepik.com/premium-photo/smartphones-with-abstract-screens-black-background_250469-11910.jpg" },
-            { nome: "PlayStation 5 Slim 1TB", entrada: "300", parcelas: "12x de R$ 353,33", specs: ["Resolução 4K Nativa", "SSD 1TB Ultra Rápido", "Controle DualSense"], img: "https://gmedia.playstation.com/is/image/SIEPDC/ps5-product-thumbnail-01-en-14sep21?$facebook$" },
-            { nome: "Xbox Series X", entrada: "300", parcelas: "12x de R$ 353,33", specs: ["12 Teraflops", "4K a 120 FPS", "Quick Resume"], img: "https://assets.xboxservices.com/assets/fb/d2/fbd2a5c1-bc47-4f04-88e1-946156d5ad95.png?n=XSX_Page-Hero-0_768x792.png" }
-        ];
-
-        const container = document.getElementById('grade-produtos');
-
-        produtos.forEach((p, index) => {
-            container.innerHTML += `
-                <div class="card">
-                    <h3>${p.nome}</h3>
-                    <button class="btn-detalhes" onclick="abrirModal(${index})">Ver Especificações</button>
-                </div>
-            `;
-        });
-
-        function abrirModal(i) {
-            const p = produtos[i];
-            document.getElementById('modalNome').innerText = p.nome;
-            document.getElementById('modalImg').src = p.img;
-            
-            const ficha = document.getElementById('modalFicha');
-            ficha.innerHTML = p.specs.map(s => `<li>• ${s}</li>`).join('');
-            
-            document.getElementById('modalEntrada').innerText = `R$ ${p.entrada}`;
-            document.getElementById('modalParcelas').innerText = p.parcelas;
-
-            const numero = '5511944496794';
-            const msg = `Confirmo o interesse no ${p.nome} em ${p.parcelas}, com entrada de R$ ${p.entrada}.`;
-            document.getElementById('linkWhats').href = `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
-
-            document.getElementById('modalSpecs').style.display = 'block';
-        }
-
-        function fecharModal() {
-            document.getElementById('modalSpecs').style.display = 'none';
-        }
-
-        window.onclick = function(e) {
-            if (e.target == document.getElementById('modalSpecs')) fecharModal();
-        }
-    </script>
+<section><div class="wrap"><div class="final-cta"><h2>Encontrou seu dispositivo?</h2><p>Fale agora com a Diamond Connect e consulte disponibilidade e condições.</p><a class="btn wa-link" href="#" target="_blank" rel="noopener">Falar com a Diamond Connect ↗</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><div><strong>💎 Diamond Connect</strong><br>Tecnologia e smartphones • São Paulo - BR</div><div>CNPJ: 45.145.228/0001-08<br>© 2026 Diamond Connect. Todos os direitos reservados.</div></div></footer>
+<a class="float wa-link" href="#" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">◉</a>
+<script>
+const WHATSAPP = "5511920515237";
+const PHONE_DISPLAY = "+55 11 92051-5237";
+const products = [
+["iPhone 14 256GB","250","210","📱"],["iPhone 14 Pro 256GB","375","250","📱"],["iPhone 14 Pro Max 256GB","400","280","📱"],
+["iPhone 15 256GB","250","260","📱"],["iPhone 15 Plus 256GB","300","290","📱"],["iPhone 15 Pro 256GB","400","380","📱"],
+["iPhone 15 Pro Max 256GB","500","420","📱"],["iPhone 16 256GB","500","320","📱"],["iPhone 16 Pro 256GB","800","470","📱"],
+["iPhone 16 Pro Max 256GB","1000","550","📱"],["iPhone 17 Normal 256GB","500","465","📱"],["iPhone 17 Air 256GB","700","610","📱"],
+["iPhone 17 Pro 256GB","1000","665","📱"],["iPhone 17 Pro Max 256GB","1350","715","📱"],["Xbox Series X 1TB","300","265","🎮"],["PS5 Slim 1TB","300","265","🎮"]
+];
+const money = n => Number(n).toLocaleString("pt-BR");
+const container = document.getElementById("products");
+products.forEach(([name,entry,installment,emoji])=>{
+ const kind=name.startsWith("Xbox")?"Xbox":name.startsWith("PS5")?"PlayStation":"iPhone";
+ const verb=kind==="iPhone"?"RESERVAR":"COMPRAR";
+ const message=encodeURIComponent(`Olá! Tenho interesse no ${name}. Gostaria de consultar disponibilidade e condições.`);
+ const card=document.createElement("article");
+ card.className="product";
+ card.innerHTML=`<div class="product-top" aria-hidden="true">${emoji}</div><div class="product-body"><span class="tag">${kind}</span><h3>${name}</h3><div class="values">Entrada <strong>R$ ${money(entry)}</strong><br>16x <strong>R$ ${money(installment)}</strong></div><a class="btn" href="https://wa.me/${WHATSAPP}?text=${message}" target="_blank" rel="noopener">${verb} ↗</a></div>`;
+ container.appendChild(card);
+});
+const generalMessage=encodeURIComponent("Olá! Vim pelo site da Diamond Connect e gostaria de atendimento.");
+document.querySelectorAll(".wa-link").forEach(a=>a.href=`https://wa.me/${WHATSAPP}?text=${generalMessage}`);
+</script>
 </body>
 </html>
